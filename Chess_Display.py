@@ -51,13 +51,15 @@ def main():
             if e.type == p.QUIT:
                 running = False
             elif e.type == p.MOUSEBUTTONDOWN:
-                
-                location = p.mouse.get_pos()
-                c, r = location[0] // SQ_SIZE, location[1] // SQ_SIZE
-                cell_selected = 7 * r + c + 15
-                piece_selected = gs.board[cell_selected]
-                player_clicks.append(cell_selected)
-                
+
+                if len(player_clicks) == 0:
+                    location = p.mouse.get_pos()
+                    c, r = location[0] // SQ_SIZE, location[1] // SQ_SIZE
+                    cell_selected = 7 * r + c + 15
+                    piece_selected = gs.board[cell_selected]
+                    if gs.
+                    player_clicks.append(cell_selected)
+                    
 
 
             if len(player_clicks) == 2:
@@ -79,16 +81,6 @@ def main():
                         move = Chess_Engine.Move(gs, piece_location, target_location)
                         gs.make_move(move)
                         gs.display_board()
-                        if gs.CheckforChecks(side):
-                            print("In Check >:(")
-                        else:
-                            print("Not in Check :)")
-                        print()
-                        print()
-                        if gs.white_to_move:
-                            print("White Turn")
-                        else:
-                            print("Black Turn")
                     player_clicks = []
 
         drawGameState(screen, gs, player_clicks)

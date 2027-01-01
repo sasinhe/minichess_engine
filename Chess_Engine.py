@@ -1,13 +1,8 @@
-from shutil import move
-from pprint import pprint
-import copy
-
-import numpy as np
 
 
 
 # TODO:
-# - [ ] Evitar recursão infinita ao checar por cheques + generate_piece moves (fica trocando infinitamente de lado na linha 314)
+# - [ ] Preview ta todo torto, consertar!
 # - [ ] Tradutor de chess notation na classe Move
 # - [ ] Implementar fórmula -> tabuleiro
 
@@ -269,7 +264,6 @@ class Chess_gameState:
                     else:
                         break
                     
-        
         piece_moves_location = [move_location for move_location in raw_piece_moves_location]            
         return piece_moves_location
     
@@ -285,16 +279,17 @@ class Chess_gameState:
     def isMoveValid(self, move):
         self.make_move(move)
         self.white_to_move = not self.white_to_move # Do this to preserve the player turn and prevent checking for the other king
-        if self.CheckforChecks(self.white_to_move):            
+        if not self.isPlayerinCheck(self.white_to_move):            
             self.undo_move()
             self.white_to_move = not self.white_to_move
             return True
-        self.undo_move()
-        self.white_to_move = not self.white_to_move
-        return False
+        else:
+            self.undo_move()
+            self.white_to_move = not self.white_to_move
+            return False
  
 
-    def CheckforChecks(self, isPieceWhite: bool):
+    def isPlayerinCheck(self, isPieceWhite: bool):
         king_index = -1
         if isPieceWhite:
             king = "K"
@@ -311,7 +306,7 @@ class Chess_gameState:
             if self.type[piece] == 'pawn':
                 ray_of_attack = [king_index - self.directions[piece][0], king_index - self.directions[piece][2]]
             else:
-                ray_of_attack = self.GenerateValidMoves(piece.swapcase(), king_index)
+                ray_of_attack = self.GenerateRawMoves(piece.swapcase(), king_index)
             for square in ray_of_attack:
                 #print(f'square = {GetNotation(square)}')
                 #print(f'piece on square {self.board[square]}')
